@@ -1,19 +1,19 @@
 This is where I'll store all my dry lab protocols. That means code!
 
-#Projects
+# Projects
 
 [[DSRI connect]]
 
 
 
-#Glossary
+# Glossary
 
-##A
+## A
 
-##B
+## B
 
-##C
+## C
 
-##D
+## D
 
 [[DSRI connect]]
