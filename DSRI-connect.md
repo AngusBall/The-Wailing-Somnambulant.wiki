@@ -35,7 +35,7 @@ Copying to
 oc cp <folder-to-copy> <pod-name>:<absolute-path-in-pod>
 ```
 ```
-oc cp <folder-to-copy> rstudio-bioconductor-5f7cb7674b-8zgqw:/root/persistent/Taiga_in_G_major/robjects
+oc cp <folder-to-copy> rstudio-bioconductor-5f7cb7674b-4r4hb:/root/persistent/Taiga_in_G_major/robjects
 ```
 
 You can also do the inverse
@@ -55,9 +55,9 @@ Sync pod to local
 oc rsync --progress <pod-name>:<folder-to-sync> <local-destination>
 ```
 ```
-oc rsync --progress C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data rstudio-bioconductor-5f7cb7674b-8zgqw:/root/persistent/Taiga_in_G_Major
+oc rsync --progress C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data rstudio-bioconductor-5f7cb7674b-4r4hb:/root/persistent/Taiga_in_G_Major
 ```
 
 ```
-oc rsync --progress rstudio-bioconductor-5f7cb7674b-8zgqw:/root/persistent/Taiga_in_G_Major C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data
+oc rsync --progress rstudio-bioconductor-5f7cb7674b-4r4hb:/root/persistent/Taiga_in_G_Major C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data
 ```
