@@ -54,6 +54,8 @@ Sync pod to local
 ```
 oc rsync --progress <pod-name>:<folder-to-sync> <local-destination>
 ```
+
+some examples
 ```
 oc rsync --progress C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data rstudio-bioconductor-5f7cb7674b-4r4hb:/root/persistent/Taiga_in_G_Major
 ```
@@ -61,3 +63,8 @@ oc rsync --progress C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_
 ```
 oc rsync --progress rstudio-bioconductor-5f7cb7674b-4r4hb:/root/persistent/Taiga_in_G_Major C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data
 ```
+
+```
+oc rsync --progress rstudio-bioconductor-5f7cb7674b-q4r9w:/root/persistent/Taiga_in_G_Major/data C:/Users/angus/OneDrive/Documents/Story/Maastricht/Taiga_in_G_Major/data
+```
+
