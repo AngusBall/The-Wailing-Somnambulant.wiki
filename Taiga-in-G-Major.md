@@ -7,4 +7,4 @@ Hey welcome to the first project from my PhD. It's called Taiga in G Major cause
 
 # code blocks
 
-[[Assigning taxonomy with MaLiAmpI]]
+[[Assigning taxonomy with MaLiAmPi]]
