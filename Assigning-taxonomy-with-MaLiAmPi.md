@@ -9,14 +9,14 @@ MaLiAmPi has like negative 1 documentation\
 \
 thanks\
 \
-We want to enter with an ASV table; however, maliampi only wants an entry point with fastq files or phylotypes. Okay how do we get phylotypes? we use the phylotypes code written by the same people as maliampi. Cool what do we need for phylotypes? we need a jplace file. what is a jplace file? Its a json file that stores genetic sequences fit onto a reference evollutionary tree. OKAY how do we get one of these? We run phylogenetic placement by our lonesome with epa-ng (default package for maliampi). God forbid any of this easy\
+We want to enter with an ASV table; however, maliampi only wants an entry point with fastq files or phylotypes. Okay how do we get phylotypes? we use the phylotypes code written by the same people as maliampi. Cool what do we need for phylotypes? we need a jplace file. what is a jplace file? Its a json file that stores genetic sequences fit onto a reference evollutionary tree. OKAY how do we get one of these? We run phylogenetic placement by our lonesome with epa-ng (default package for maliampi) scratch that we'll use DEPP it's faster than EPA-ng and explicitly used by the greengenes database. God forbid any of this easy\
 
-## EPA-NG
-heres a link to their git: [EPA-NG](https://github.com/pierrebarbera/epa-ng)
+## DEPP
+heres a link to their git: [depp](https://github.com/yueyujiang/DEPP)\
+and git from the cdepp paper: [cdeep git](https://github.com/yueyujiang/dataset_cdepp/tree/main)\
+\
 
-
-
-
+Okay to use DEPP we need to 1) train files 
 
 
 
