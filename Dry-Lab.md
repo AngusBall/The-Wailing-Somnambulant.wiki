@@ -17,3 +17,8 @@ This is where I'll store all my dry lab protocols. That means code!
 ## D
 
 [[DSRI connect]]
+
+
+## M
+
+[[Assigning taxonomy with MaLiAmpI]]
