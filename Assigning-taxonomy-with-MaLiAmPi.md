@@ -4,3 +4,13 @@ Hey so it's a meta-analysis and a big one at that! which means I have a whole lo
 
 
 # Getting MaLiAmPi up and running
+
+## Downloading nextflow.io
+Okay MaLiAmPi (this is the last time i will properly capitalize it) needs a couple things. Java 17, docker and nextflow\
+\
+Nextflow can be installed simply
+```
+cd Nextflow
+curl -s https://get.nextflow.io | bash
+./nextflow run hello
+```
