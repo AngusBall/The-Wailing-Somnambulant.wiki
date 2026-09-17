@@ -21,4 +21,4 @@ This is where I'll store all my dry lab protocols. That means code!
 
 ## M
 
-[[Assigning taxonomy with MaLiAmpI]]
+[[Assigning taxonomy with MaLiAmPi]]
