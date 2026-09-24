@@ -9,7 +9,22 @@ MaLiAmPi has like negative 1 documentation\
 \
 thanks\
 \
-We want to enter with an ASV table; however, maliampi only wants an entry point with fastq files or phylotypes. Okay how do we get phylotypes? we use the phylotypes code written by the same people as maliampi. Cool what do we need for phylotypes? we need a jplace file. what is a jplace file? Its a json file that stores genetic sequences fit onto a reference evollutionary tree. OKAY how do we get one of these? We run phylogenetic placement by our lonesome with epa-ng (default package for maliampi) scratch that we'll use DEPP it's faster than EPA-ng and explicitly used by the greengenes database. God forbid any of this easy\
+We want to enter with an ASV table; however, maliampi only wants an entry point with fastq files or phylotypes. Okay how do we get phylotypes? we use the phylotypes code written by the same people as maliampi. Cool what do we need for phylotypes? we need a jplace file. what is a jplace file? Its a json file that stores genetic sequences fit onto a reference evollutionary tree. OKAY how do we get one of these? We run phylogenetic placement by our lonesome with epa-ng (default package for maliampi) scratch that we'll use DEPP it's faster than EPA-ng and explicitly used by the greengenes database. God forbid any of this easy. Scratch that again. the backbone of greengenes2 is only in a sepp format. Lets see how that plays out.
+
+## Greengenes2
+
+This is a minor comment. Greengene2 has two releases so far. a 2024.09 and a 2022.10 release. If you read the changelog of the greengenes2 2024.10 relase it says 
+> This release does not include new backbone or modified topology. 
+>    Approximately 2.3M additional V4 ASV fragments, previously placed with 
+>    DEPP, where included which were not part of the 2022.10 release. 
+
+This means THAT from our perspective on aligning taxonomy the 2022.10 release is just as valid as the 2024.09 release since the backbone does not change (uhh you align your sequences to the backbone). Okay cool. Regardless of which algorithmic placer we use, we'll need a file with all the sequences in it. One with all the taxonomy, and one with the backbone. 
+
+###Backbone(d)
+The backbone is this file and is described thusly:
+>2022.10.backbone.sepp-reference.qza
+>    A SEPP compatible reference for 16S rRNA fragment insertion.
+
 
 ## DEPP
 heres a link to their git: [depp](https://github.com/yueyujiang/DEPP)\
