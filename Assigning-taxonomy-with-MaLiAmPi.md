@@ -14,15 +14,15 @@ We want to enter with an ASV table; however, maliampi only wants an entry point 
 ## Greengenes2
 
 This is a minor comment. Greengene2 has two releases so far. a 2024.09 and a 2022.10 release. If you read the changelog of the greengenes2 2024.10 relase it says 
-> This release does not include new backbone or modified topology. 
->    Approximately 2.3M additional V4 ASV fragments, previously placed with 
+> This release does not include new backbone or modified topology. \
+>    Approximately 2.3M additional V4 ASV fragments, previously placed with \
 >    DEPP, where included which were not part of the 2022.10 release. 
 
 This means THAT from our perspective on aligning taxonomy the 2022.10 release is just as valid as the 2024.09 release since the backbone does not change (uhh you align your sequences to the backbone). Okay cool. Regardless of which algorithmic placer we use, we'll need a file with all the sequences in it. One with all the taxonomy, and one with the backbone. 
 
 ###Backbone(d)
 The backbone is this file and is described thusly:
->2022.10.backbone.sepp-reference.qza
+>2022.10.backbone.sepp-reference.qza\
 >    A SEPP compatible reference for 16S rRNA fragment insertion.
 
 
