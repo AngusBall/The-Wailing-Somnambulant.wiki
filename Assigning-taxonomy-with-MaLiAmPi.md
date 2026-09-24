@@ -19,12 +19,28 @@ This is a minor comment. Greengene2 has two releases so far. a 2024.09 and a 202
 >    DEPP, where included which were not part of the 2022.10 release. 
 
 This means THAT from our perspective on aligning taxonomy the 2022.10 release is just as valid as the 2024.09 release since the backbone does not change (uhh you align your sequences to the backbone). Okay cool. Regardless of which algorithmic placer we use, we'll need a file with all the sequences in it. One with all the taxonomy, and one with the backbone. 
-
-###Backbone(d)
+\
+You can find the the greengenes (2) releases here:\
+```
+https://ftp.microbio.me/greengenes_release/
+```
+\
+\
+\
 The backbone is this file and is described thusly:
 >2022.10.backbone.sepp-reference.qza\
 >    A SEPP compatible reference for 16S rRNA fragment insertion.
+\
+Unzip the stupid qiime2 artifact, it also contains the aligned sequences.\
 
+## UPP2
+
+Okay! now we're onto something. You've successfully downloaded the aligned sequences and the tree. Now you need to use UPP2 to align your sequences onto the larger alignment of sequences from the tree. We're using UPP2 to do this bc cDEPP used UPP and UPP2 is more computationally efficient or something. 
+```
+https://github.com/gillichu/sepp
+```
+NOTE: This is a fork of the main sepp package and it is out of date excluding for UPP2 (presumably) so uhhh just dont use this repo to do other things too.\
+\
 
 ## DEPP
 heres a link to their git: [depp](https://github.com/yueyujiang/DEPP)\
