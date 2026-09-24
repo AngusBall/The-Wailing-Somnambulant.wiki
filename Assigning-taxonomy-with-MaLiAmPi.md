@@ -40,7 +40,8 @@ Okay! now we're onto something. You've successfully downloaded the aligned seque
 https://github.com/gillichu/sepp
 ```
 NOTE: This is a fork of the main sepp package and it is out of date excluding for UPP2 (presumably) so uhhh just dont use this repo to do other things too.\
-\
+
+Okay, from your dada2 output you have successfully created a fasta file containing all your ASV's. These could be anywhere along the 16S region; however, they are mostly in the V3/V4 region 
 
 ## DEPP
 heres a link to their git: [depp](https://github.com/yueyujiang/DEPP)\
