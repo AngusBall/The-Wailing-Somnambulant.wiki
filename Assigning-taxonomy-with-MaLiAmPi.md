@@ -160,7 +160,7 @@ Downloading is really easy. I'm using the windows version.
 ```
 pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v3.oligos, nomatch=keep)
 ```
-Where GG2_aligned_fullbackbone.fasta is the alligned greengenes full 16S region backbone and v3.oligos are the primers you use in the format (here)[https://mothur.org/wiki/oligos_file/]. While I'm adding links here the info on (pcr.seqs)[https://mothur.org/wiki/pcr.seqs/]
+Where GG2_aligned_fullbackbone.fasta is the alligned greengenes full 16S region backbone and v3.oligos are the primers you use in the format [here](https://mothur.org/wiki/oligos_file/). While I'm adding links here the info on [pcr.seqs](https://mothur.org/wiki/pcr.seqs/)
 
 ## UPP2
 
