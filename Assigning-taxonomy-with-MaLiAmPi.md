@@ -43,6 +43,10 @@ This isn't too hard ngl\
 ```
 conda activate rachis-qiime2-2026.7
 ```
+```
+cd Documents/story/Maastricht/Taiga_in_G_Major/data/On\ taxonomy\ calling/Raw\ from\ greengenes2/
+```
+
 
 Then we need to convert our aligned backbone into different V sections.
 
