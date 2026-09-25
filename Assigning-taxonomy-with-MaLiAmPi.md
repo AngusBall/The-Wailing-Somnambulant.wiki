@@ -39,6 +39,8 @@ In the cDEPP paper, there is this quote "Multiple models are trained for differe
 
 Greengenes2 describes this as "In silico extracted V4 sequences from the backbone based on the EMP 16S primers". But doesn't exactly say _how_ they did it. I did email asking for exactly how this did this to be the most comparable. But at the very least qiime2 has some built in methods. Lets a gooo download qiime2.\
 
+
+### Qiime2 DOES NOT WORK
 This isn't too hard ngl\
 ```
 conda activate rachis-qiime2-2026.7
@@ -149,6 +151,16 @@ qiime feature-classifier extract-reads \
   --o-reads extracted_v678_backbone.qza
 ```
 
+SOOOOOO about all that, apparently feature-classifier extract-reads does not work for FeatureData[AlignedSequence]. RIP. Mother is maybe an option. lets try this one more time.
+
+### MOTHER
+
+Downloading is really easy. I'm using the windows version. 
+
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v3.oligos, nomatch=keep)
+```
+Where GG2_aligned_fullbackbone.fasta is the alligned greengenes full 16S region backbone and v3.oligos are the primers you use in the format (here)[https://mothur.org/wiki/oligos_file/]. While I'm adding links here the info on (pcr.seqs)[https://mothur.org/wiki/pcr.seqs/]
 
 ## UPP2
 
