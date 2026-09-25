@@ -4,6 +4,23 @@ Hey welcome to the first project from my PhD. It's called Taiga in G Major cause
 
 # Organization of code and sub-goals
 
+Goal 1: Download metadata off of NCBI\
+ \
+Goal 2: Process metadata in R and select for abstracts manually\
+ \
+Goal 2: Download files off of ENA/NCBI\
+ \
+Goal 3: Process files with DADA2 to create an ASV table\
+ \
+Goal 4: Assign taxonomy to ASVs\
+[[Assigning taxonomy with MaLiAmPi]]\
+
+ \
+Goal 5: Generic analysis across biomes\
+ \
+Goal 6: Complicated ecological analysis\
+
+
 
 # code blocks
 
