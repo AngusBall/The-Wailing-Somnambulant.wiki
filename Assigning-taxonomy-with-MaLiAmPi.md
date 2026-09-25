@@ -186,37 +186,43 @@ chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, 
 ```
 then rename GG2_aligned_fullbackbone.chop.chop.fasta to something meaningfull.
 
-PS. I spot checked this a couple times using the original PCR primer sequences. PS2. why in the second one you use numbases=535?? We are keeping bases from the back up to 20 bases from the front so its 555-20=535. \
+PS. I spot checked this a couple times using the original PCR primer sequences. PS2. why in the second one you use numbases=535?? We are keeping bases from the back up to 20 bases from the front so its 555-20=535+1. \
  \
 Sweet, now as they say: find what you liek and then do it on purpose \
  \
 V3 with 341/519
+30k sequences passed primer, 387-555
 ```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
-chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
-chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v3.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=555)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=168)
 ```
+V34 region with primers 341/806.
+99% sequences passed, 387-823
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v34.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=823)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=436)
+```
+V4 region with primers 515/806
+90% of seqs, 570-823
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v4.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=823)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=254)
+```
+V45 region with primers 515/926,
+570-959
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v45.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=959)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=390)
+```
+V678 region: using primers 926/1392
+AS is this primer had no matches, gonna allow pdiffs and rdiffs to be one
 
 ```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
-chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
-chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
-```
-
-```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
-chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
-chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
-```
-
-```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
-chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
-chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
-```
-
-```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v678.oligos, pdiffs =1, rdiffs=1)
 chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
 chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
 ```
