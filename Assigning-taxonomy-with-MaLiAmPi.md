@@ -76,11 +76,74 @@ Model 4.5: I will check what read lengths I have for the V4 region since there w
 Model 5: V45 region with primers 515/926, most samples in this region come from this primer set\
 Model 6: V678 region: using primers 926/1392. Its the only option \
 
+The code is thus:\
+We need to import the aligned backbone, this is found by unzipping the backbone.sepp file\
+```
+qiime tools import \
+  --input-path GG2_aligned_fullbackbone.fasta \
+  --output-path GG2_aligned_fullbackbone.qza \
+  --type 'FeatureData[Sequence]'
+```
+
+Then we can process it\
 
 
+Model 1: V123 with 27F/519R
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer AGAGTTTGATCMTGGCTCAG\
+  --p-r-primer GWATTACCGCGGCKGCTG\
+  --p-n-jobs 7 \
+  --o-reads extracted_v123_backbone.qza
+```
 
+Model 2: V3 with 341/519
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer CCTAYGGGDBGCWSCAG\
+  --p-r-primer GWATTACCGCGGCKGCTG\
+  --p-n-jobs 7 \
+  --o-reads extracted_v3_backbone.qza
+```
 
-
+Model 3: V34 region with primers 341/806.
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer CCTAYGGGDBGCWSCAG\
+  --p-r-primer GGACTACNVGGGTHTCTAAT\
+  --p-n-jobs 7 \
+  --o-reads extracted_v34_backbone.qza
+```
+Model 4: V4 region with primers 515/806
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer GTGYCAGCMGCCGCGGTAA\
+  --p-r-primer GGACTACNVGGGTHTCTAAT\
+  --p-n-jobs 7 \
+  --o-reads extracted_v4_backbone.qza
+```
+Model 5: V45 region with primers 515/926,
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer GTGYCAGCMGCCGCGGTAA\
+  --p-r-primer CCGYCAATTYMTTTRAGTTT\
+  --p-n-jobs 7 \
+  --o-reads extracted_v45_backbone.qza
+```
+Model 6: V678 region: using primers 926/1392
+```
+qiime feature-classifier extract-reads \
+  --i-sequences GG2_aligned_fullbackbone.qza \
+  --p-f-primer CCTATCCCCTGTGTGCCTTGGCAGTCTCAGAAACTYAAAKGAATTGRCGG\
+  --p-r-primer CGTATCGCCTCCCTCGCGCCATCAGACGGGCGGTGTGTRC\
+  --p-n-jobs 7 \
+  --o-reads extracted_v678_backbone.qza
+```
 
 
 ## UPP2
