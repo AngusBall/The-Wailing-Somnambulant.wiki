@@ -86,7 +86,7 @@ We need to import the aligned backbone, this is found by unzipping the backbone.
 qiime tools import \
   --input-path GG2_aligned_fullbackbone.fasta \
   --output-path GG2_aligned_fullbackbone.qza \
-  --type 'FeatureData[Sequence]'
+  --type 'FeatureData[AlignedSequence]'
 ```
 
 Then we can process it\
