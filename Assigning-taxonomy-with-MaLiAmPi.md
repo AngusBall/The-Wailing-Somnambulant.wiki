@@ -37,7 +37,50 @@ Unzip the stupid qiime2 artifact, it also contains the aligned sequences.\
 
 In the cDEPP paper, there is this quote "Multiple models are trained for different regions as evidence shows that the performance of DEPP would degrade if used with highly gappy aligned queries". GREAT. We have ASV's from all over the 16S region. In effect we will need a couple different models. In the Greengenes2 database, they only provide the alignment for the V4 region. At the very least we need to be able to get the V1-3 and V6-8 regions.\
 
-Greengenes2 describes this as "In silico extracted V4 sequences from the backbone based on the EMP 16S primers". But doesn't exactly say _how_ they did it. I did email asking for exactly how this did this to be the most comparable. But at the very least qiime2 has some built in methods. Lets a gooo download qiime2.
+Greengenes2 describes this as "In silico extracted V4 sequences from the backbone based on the EMP 16S primers". But doesn't exactly say _how_ they did it. I did email asking for exactly how this did this to be the most comparable. But at the very least qiime2 has some built in methods. Lets a gooo download qiime2.\
+
+This isn't too hard ngl\
+```
+conda activate rachis-qiime2-2026.7
+```
+
+Then we need to convert our aligned backbone into different V sections.
+
+```
+qiime feature-classifier extract-reads \
+  --i-sequences aligned_16s_backbone.qza \
+  --p-f-primer GTGGGTAA \
+  --p-r-primer GGCTAAT \
+  --p-min-length 100 \
+  --p-max-length 400 \
+  --p-n-jobs 7 \
+  --o-reads extracted_v4_backbone.qza
+```
+NOTES: do NOT use the reverse complement primer sequence for the reverse primer\
+ \
+ \
+ \
+Okay So What regions do we actually need? \
+We have the V123 region from the primers 27F/519R \
+We have the V3(V4) region from primers like 341/519, 347/806, 341/785, 341/806 \
+We have the V4 region from primers like 530/803, 515/806 and modifications/derivatives \
+We have the V45 region from primers like 519/926, 515/928 \
+And finally we have the V678 region from primers 926/1392 \
+ \
+In total, I'm deciding, based on vibes, and quantity of samples per primer to create 6 models (unless this blows up my computer). \
+Model 1: V123 region with primers 27F/519R. These are the only primers in this section so easy choice. \
+Model 2: V3 region with primer 341/519. This is the shortest V3 region.\
+Model 3: V34 region with primers 341/806. This is because most samples in the V34 region come from this primer set.\
+Model 4: V4 region with primers 515/806 from the EMP cause duh.
+Model 4.5: I will check what read lengths I have for the V4 region since there was some single read samples in this area. I will make some concatenated sequences if this is necessary (see cDEPP paper, they did this)\
+Model 5: V45 region with primers 515/926, most samples in this region come from this primer set\
+Model 6: V678 region: using primers 926/1392. Its the only option \
+
+
+
+
+
+
 
 
 ## UPP2
