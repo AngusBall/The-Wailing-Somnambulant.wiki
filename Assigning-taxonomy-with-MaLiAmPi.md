@@ -157,10 +157,69 @@ SOOOOOO about all that, apparently feature-classifier extract-reads does not wor
 
 Downloading is really easy. I'm using the windows version. 
 
+
+Generic example. This is my first idea as to run. input the aligned backbone, the oligo primers and keep all the sequences.
 ```
-pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v3.oligos, nomatch=keep)
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v123.oligos, nomatch=keep)
 ```
-Where GG2_aligned_fullbackbone.fasta is the alligned greengenes full 16S region backbone and v3.oligos are the primers you use in the format [here](https://mothur.org/wiki/oligos_file/). While I'm adding links here the info on [pcr.seqs](https://mothur.org/wiki/pcr.seqs/)
+Where GG2_aligned_fullbackbone.fasta is the alligned greengenes full 16S region backbone and v3.oligos are the primers you use in the format [here](https://mothur.org/wiki/oligos_file/). While I'm adding links here the info on [pcr.seqs](https://mothur.org/wiki/pcr.seqs/)\
+nomatch= keep keeps sequences that don't match to the primer set. In theory these sequences would therefore not be amplified by the PCR but I don't want to remove them on a poor justification such as that. \
+ \
+ \
+HOWEVER, most sequences did not end up being a match. When I ran: (default on nomatch is to remove)
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=v123.oligos)
+```
+Only 60 909 sequences passed! Approx. 1/6 of the sequences. This is likely because I required exact primer matching to the er well primers. This is no worries however. Because from these 60 909 sequences its very easy to determine the extent of the V3 region from these primers as compared to the total alignment. Quite literally start counting dots from the left to get your start cut value and then count till the end of the sequence to get your end value. \
+er by count I mean use notepad++\
+in the first example from the v123 region, every sequence started 20 nucleotides from the left and ended at 555 nucleotides from the left 
+We can then use direct measurements to get a final alignment with all the sequences
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, start=20, end=555, nomatch=keep)
+```
+Except this doesn't work for some reason!!! So many sequences still get busted up. This is due to leading and trailing dots or something?? You can see others with this issue [here](https://forum.mothur.org/t/pcr-seqs-nomatch-keep-not-giving-expected-output/22308). The recommendation is to use chop.seqs. sounds good enough to me.
+```
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=555)
+```
+```
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=535)
+```
+then rename GG2_aligned_fullbackbone.chop.chop.fasta to something meaningfull.
+
+PS. I spot checked this a couple times using the original PCR primer sequences. PS2. why in the second one you use numbases=535?? We are keeping bases from the back up to 20 bases from the front so its 555-20=535. \
+ \
+Sweet, now as they say: find what you liek and then do it on purpose \
+ \
+V3 with 341/519
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+```
+
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+```
+
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+```
+
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+```
+
+```
+pcr.seqs(fasta=GG2_aligned_fullbackbone.fasta, oligos=vXXX.oligos)
+chop.seqs(fasta=GG2_aligned_fullbackbone.fasta, keep=front, countgaps=true, numbases=XXX)
+chop.seqs(fasta=GG2_aligned_fullbackbone.chop.fasta, keep=back, countgaps=true, numbases=XXX)
+```
 
 ## UPP2
 
