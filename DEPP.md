@@ -43,6 +43,15 @@ depp 0.3.1 requires treeswift==1.1.19, which is not installed.
 depp 0.3.1 requires omegaconf==2.1.0, but you have omegaconf 2.0.6 which is incompatible.
 ```
 
+Dont forget to also download nw_ultils 
+```
+conda install -c bioconda newick_utils=1.6
+```
+and gappa
+```
+conda install bioconda::gappa
+```
+
 # But it seems to be working...
 
 ## Creating a model
