@@ -55,3 +55,9 @@ train_cluster_depp.sh -t tree.file -s backbone.fasta -g nogpu -o outdir -c True
 The code to how to do this is poorly explained and sporadic. There is the [cDEPP read me file](https://github.com/yueyujiang/DEPP/blob/main/README.CDEPP.md), the [main git page](https://github.com/yueyujiang/dataset_cdepp/tree/main), and the [dataset_cdepp explanation](https://github.com/yueyujiang/dataset_cdepp/) 
 
 
+Therefore to train the V3 region...
+```
+train_cluster_depp.sh -t greengenes2_tree.nwk -s GG2_aligned_v3.fasta -g nogpu -o outdir_v3 -c True
+```
+
+
