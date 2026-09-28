@@ -52,23 +52,9 @@ NOTE: This is a fork of the main sepp package and it is out of date excluding fo
 Okay, from your dada2 output you have successfully created a fasta file containing all your ASV's. These could be anywhere along the 16S region; however, they are mostly in the V3/V4 region 
 
 ## DEPP
-heres a link to their git: [depp](https://github.com/yueyujiang/DEPP)\
-and git from the cdepp paper: [cdeep git](https://github.com/yueyujiang/dataset_cdepp/tree/main)\
-\
-
-Okay to use DEPP we need to 1) train DEPP on the greengenes2 tree with ASV sequence files and tree 2) then I can place our ASV files
-
-You'll need to install DEPP and apples
-```
-wget https://tera-trees.com/data/depp/latest/depp_env.yml && conda env create -f depp_env.yml && rm depp_env.yml
-```
-
-```
-conda activate depp_env
-```
 
 
-
+Okay, For this to work we need DEPP to do a couple things. Enough things that it gets it's own wiki page. [[DEPP]]
 
 
 
