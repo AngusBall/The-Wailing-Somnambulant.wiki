@@ -47,8 +47,11 @@ depp 0.3.1 requires omegaconf==2.1.0, but you have omegaconf 2.0.6 which is inco
 
 ## Creating a model
 
-To train a DEPP model you need a couple things 1) the backbone tree (downloaded from greengenes2), 2) the backbone sequence file (created from the full 16S region alignment within MOTHER), 3) specificying we aren't using any gpus, 4) epochs is how many times we're running the model (The DEPP paper suggests 500 is good enough, but the default is 2000 e.g. -e 2000)
+To train a DEPP model you need a couple things 1) the backbone tree (downloaded from greengenes2), 2) the backbone sequence file (created from the full 16S region alignment within MOTHER), 3) specificying we aren't using any gpus, 4) epochs is how many times we're running the model (The DEPP paper suggests 500 is good enough, but the default is 2000 e.g. -e 2000) 5) IMPORTANT -c tells the code to use cDEPP which is mandatory
 
 ```
-train_cluster_depp.sh -t tree.file -s backbone.fasta -g nogpu -o outdir
+train_cluster_depp.sh -t tree.file -s backbone.fasta -g nogpu -o outdir -c True
 ```
+The code to how to do this is poorly explained and sporadic. There is the [cDEPP read me file](https://github.com/yueyujiang/DEPP/blob/main/README.CDEPP.md), the [main git page](https://github.com/yueyujiang/dataset_cdepp/tree/main), and the [dataset_cdepp explanation](https://github.com/yueyujiang/dataset_cdepp/) 
+
+
