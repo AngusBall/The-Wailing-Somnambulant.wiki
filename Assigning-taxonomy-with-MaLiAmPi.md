@@ -246,11 +246,11 @@ Okay to use DEPP we need to 1) train DEPP on the greengenes2 tree with ASV seque
 
 You'll need to install DEPP and apples
 ```
-pip install depp==0.3.1
+wget https://tera-trees.com/data/depp/latest/depp_env.yml && conda env create -f depp_env.yml && rm depp_env.yml
 ```
 
 ```
-pip install apples
+conda activate depp_env
 ```
 
 
