@@ -33,13 +33,29 @@ The backbone is this file and is described thusly:
 \
 Unzip the stupid qiime2 artifact, it also contains the aligned sequences.\
 
-## Models... so Many models...
+## RAxML-NG
 
-In the cDEPP paper, there is this quote "Multiple models are trained for different regions as evidence shows that the performance of DEPP would degrade if used with highly gappy aligned queries". GREAT. We have ASV's from all over the 16S region. In effect we will need a couple different models. In the Greengenes2 database, they only provide the alignment for the V4 region. At the very least we need to be able to get the V1-3 and V6-8 regions.\
+Okay, to place our sequences with BSCAMPP, we need to estimate the model parameters of the phylogenetic tree. By model parameters i mean like substitution rates and transversions ect. We'll use RAxML-NG bc that is the recommendation from BSCAMPP.\ 
+Just go download the binaries and read the installer to get it running. \
+Now we still have a shit tone of sequences, so we're gonna randomly select a bunch otherwise it'll never run within a reasonable amount of time. \
+ \
+I will be using... [meme suite](https://web.mit.edu/meme_v4.11.4/share/doc/fasta-subsample.html) because my life is a joke. 
+```
+docker run -v `pwd`:C:\Users\P70098863\Documents\story\Maastricht\Taiga_in_G_Major\data\DEPP -d memesuite/memesuite:latest
+```
 
-Greengenes2 describes this as "In silico extracted V4 sequences from the backbone based on the EMP 16S primers". But doesn't exactly say _how_ they did it. I did email asking for exactly how this did this to be the most comparable. But at the very least qiime2 has some built in methods. Lets a gooo download qiime2.\
+```
+for file in greengenes2_MSA.fasta ; do perl rand.pl < $file > ${file%.fasta}_10ksubset.fasta; done
+```
 
-Lets get this going! [[In silico extraction of V regions from greengenes2]]
+
+
+```
+./raxml-ng --msa greengenes2_MSA.fasta --model DNA --threads auto{30}
+```
+
+
+
 
 ## UPP2
 
@@ -50,6 +66,8 @@ https://github.com/gillichu/sepp
 NOTE: This is a fork of the main sepp package and it is out of date excluding for UPP2 (presumably) so uhhh just dont use this repo to do other things too.\
 
 Okay, from your dada2 output you have successfully created a fasta file containing all your ASV's. These could be anywhere along the 16S region; however, they are mostly in the V3/V4 region 
+
+
 
 ## DEPP
 
@@ -87,6 +105,16 @@ Did it work?
 ## you'll also need docker
 
 
+
+## DEPP DNU
+
+I'm leaving this section for posterity, but I couldnt get DEPP to work, it required too much >200 gb of ram at model training, the documentation was poor and no one was answering the git issues.
+
+In the cDEPP paper, there is this quote "Multiple models are trained for different regions as evidence shows that the performance of DEPP would degrade if used with highly gappy aligned queries". GREAT. We have ASV's from all over the 16S region. In effect we will need a couple different models. In the Greengenes2 database, they only provide the alignment for the V4 region. At the very least we need to be able to get the V1-3 and V6-8 regions.\
+
+Greengenes2 describes this as "In silico extracted V4 sequences from the backbone based on the EMP 16S primers". But doesn't exactly say _how_ they did it. I did email asking for exactly how this did this to be the most comparable. But at the very least qiime2 has some built in methods. Lets a gooo download qiime2.\
+
+Lets get this going! [[In silico extraction of V regions from greengenes2]]
 
 
 
