@@ -6,6 +6,8 @@ Okay to use DEPP we need to 1) train DEPP on the greengenes2 tree with ASV seque
 
 # Installing DEPP
 
+## First try DNU
+
 You'll need to install DEPP and apples
 ```
 wget --no-check-certificate ter-trees.com/data/depp/latest/depp_env.yml && conda env create -f depp_env.yml && rm depp_env.yml
@@ -51,6 +53,41 @@ and gappa
 ```
 conda install bioconda::gappa
 ```
+
+But at the end of the day this didn't work, why? for whatever reason this version of depp still didn't contain cDEPP, how could I tell? uhm it threw an error about not knowing what -c was, i checked the specific python scripts and they were different and importantly when I tried training a dataset i ran out of memeory (presumably) when it was making the matrtix.
+
+
+## Second try
+
+```
+conda create -n py310 python=3.10
+```
+
+
+The main difference between the first and second try was manually installing omegaconf based on this [issue](https://github.com/facebookresearch/fairseq/issues/5511). \
+Essentially, 
+```
+git clone https://github.com/omry/omegaconf.git
+cd omegaconf
+```
+```
+python setup.py sdist
+pip install dist/omegaconf-<version>.tar.gz
+```
+Dont forget to also download nw_ultils 
+```
+conda install -c bioconda newick_utils=1.6
+```
+and gappa
+```
+conda install bioconda::gappa
+```
+Finally
+```
+pip install depp
+```
+
+
 
 # But it seems to be working...
 
