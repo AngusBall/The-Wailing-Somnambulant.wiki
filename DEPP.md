@@ -106,4 +106,6 @@ Therefore to train the V3 region...
 train_cluster_depp.sh -t greengenes2_tree.nwk -s GG2_aligned_v3.fasta -g nogpu -o outdir_v3 -c True
 ```
 
+# Giving up
 
+Look the DEPP "Documentation" is minimal at best and contains differenting opinions train_depp versus train_cluster_depp ect. It does nto appear to be maintained and no ones answering the issues. Shame, I tried training the v3 model and I maxed out to 200 gb ram a couple times enough to know I probably can't train the model. One othe rperson had a similiar issue so Im giving up and moving to SEPP or something. Shame depp seemed cool
