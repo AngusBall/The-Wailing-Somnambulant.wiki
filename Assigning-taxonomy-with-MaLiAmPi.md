@@ -39,19 +39,18 @@ Okay, to place our sequences with BSCAMPP, we need to estimate the model paramet
 Just go download the binaries and read the installer to get it running. \
 Now we still have a shit tone of sequences, so we're gonna randomly select a bunch otherwise it'll never run within a reasonable amount of time. \
  \
-I will be using... [meme suite](https://web.mit.edu/meme_v4.11.4/share/doc/fasta-subsample.html) because my life is a joke. 
+I will be using seqkit
+
 ```
-docker run -v `pwd`:C:\Users\P70098863\Documents\story\Maastricht\Taiga_in_G_Major\data\DEPP -d memesuite/memesuite:latest
+conda install -c bioconda seqkit
 ```
 
 ```
-for file in greengenes2_MSA.fasta ; do perl rand.pl < $file > ${file%.fasta}_10ksubset.fasta; done
+seqkit sample -n 30000 greengenes2_MSA.fasta > greengenes2_MSA_subsam30k.fasta
 ```
-
-
-
+Then run RAxML-ng to determine the best model
 ```
-./raxml-ng --msa greengenes2_MSA.fasta --model DNA --threads auto{30}
+./raxml-ng --msa greengenes2_MSA_subsam30k.fasta --model DNA --threads auto{30}
 ```
 
 
