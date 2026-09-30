@@ -68,18 +68,17 @@ NOTE: This is a fork of the main sepp package and it is out of date excluding fo
 
 
 
-## DEPP
+## BSCAMPP
 
+Okay, with a model from RAxML-NG and an alignment from UPP2, we can finally run phylogenetic placement. 
 
-Okay, For this to work we need DEPP to do a couple things. Enough things that it gets it's own wiki page. [[DEPP]]
-
-
-
+[[BSCAMPP]]
 
 
 
 
 
+# MaLiAmPi 
 
 ## Downloading nextflow.io
 Okay MaLiAmPi (this is the last time i will properly capitalize it) needs a couple things. Java 17, docker and nextflow\
@@ -107,7 +106,10 @@ Did it work?
 
 ## DEPP DNU
 
+
 I'm leaving this section for posterity, but I couldnt get DEPP to work, it required too much >200 gb of ram at model training, the documentation was poor and no one was answering the git issues.
+
+Okay, For this to work we need DEPP to do a couple things. Enough things that it gets it's own wiki page. [[DEPP]]
 
 In the cDEPP paper, there is this quote "Multiple models are trained for different regions as evidence shows that the performance of DEPP would degrade if used with highly gappy aligned queries". GREAT. We have ASV's from all over the 16S region. In effect we will need a couple different models. In the Greengenes2 database, they only provide the alignment for the V4 region. At the very least we need to be able to get the V1-3 and V6-8 regions.\
 
