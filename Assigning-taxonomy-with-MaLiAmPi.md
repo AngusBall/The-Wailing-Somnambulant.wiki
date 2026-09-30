@@ -35,9 +35,9 @@ Unzip the stupid qiime2 artifact, it also contains the aligned sequences.\
 
 ## RAxML-NG
 
-Okay, to place our sequences with BSCAMPP, we need to estimate the model parameters of the phylogenetic tree. By model parameters i mean like substitution rates and transversions ect. We'll use RAxML-NG bc that is the recommendation from BSCAMPP.\ 
+Okay, to place our sequences with BSCAMPP, we need to estimate the model parameters of the phylogenetic tree. By model parameters i mean like substitution rates and transversions ect. We'll use RAxML-NG bc that is the recommendation from BSCAMPP. \ 
 Just go download the binaries and read the installer to get it running. \
-Now we still have a shit tone of sequences, so we're gonna randomly select a bunch otherwise it'll never run within a reasonable amount of time. \
+Now we still have a shit tone of sequences, so we're gonna randomly subsample 30k sequences otherwise it'll never run within a reasonable amount of time. (PS. at 30k sequences we're already looking at a runtime around 24 CPU days haha) \
  \
 I will be using seqkit
 
