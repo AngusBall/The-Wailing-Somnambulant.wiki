@@ -78,9 +78,55 @@ From the UPP2 wiki: \
 
 The bare code would be:
 ```
-python <bin>/run_upp.py -s input.fas -a <alignment_file> -t <tree_file> -x <cpus> early_stop=True molecule=dna
+python run_upp.py -c <Config file>
+```
+Where the config file looks like
+```
+[commandline]
+sequence_file=<query sequence file>
+alignment=<backbone alignment>
+tree=<backbone tree>
+alignmentSize=<decomposition size>
+molecule=<amino/dna/rna>
+cpu=16
+tempdir=./tmp/
+outdir=./output/
+
+[upp2]
+decomp_only=True
+bitscore_adjust=True
+hier_upp=True
+early_stop=<True/False>
 ```
 Early stop is really important as it is whats actually getting us the runtime bonus \
-Uhhh figure out what the correct flags are for some of these things. You might need to specify alignmentSize
+Uhhh figure out what the correct flags are for some of these things. You might need to specify alignmentSize \
+
+Therefore the actual code is... \
+```
+python run_upp.py -c upp2_greengenes_config.file
+```
+
+where the config file is
+```
+[commandline]
+sequence_file=Oopsall_asvs_norc.fasta
+alignment=greengenes2_MSA.fasta
+tree=greengenes2_tree.nwk
+alignmentSize=10
+molecule=dna
+cpu=30
+tempdir=./tmp/
+outdir=./output/
+
+[upp2]
+decomp_only=True
+bitscore_adjust=True
+hier_upp=True
+early_stop=True
+
+```
+```
+python run_upp.py --molecule dna -S 10 -s Oopsall_asvs_norc.fasta -t greengenes2_tree.nwk -a greengenes2_MSA.fasta -e TRUE -x 30
+```
 
 
