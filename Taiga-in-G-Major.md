@@ -15,10 +15,13 @@ Goal 3: Process files with DADA2 to create an ASV table\
 Goal 4: Assign taxonomy to ASVs\
 [[Assigning taxonomy with MaLiAmPi]] 
 
+Goal 5: Bootstrapping metadata!
+- We need metadata from our lat long coordinates, lets go get it in this handy R script
+
  \
-Goal 5: Generic analysis across biomes\
+Goal X: Generic analysis across biomes\
  \
-Goal 6: Complicated ecological analysis\
+Goal X: Complicated ecological analysis\
 
 
 
