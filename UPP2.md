@@ -15,26 +15,13 @@ pip install numpy==1.21.6
 pip install dendropy==4.5.2
 ```
 
-## PASTA
+## PASTA and pplacer
 
 First try:
 ```
 conda install bioconda::pasta
-```
-Or if that doesn't work you can start from first principles:
-```
-mkdir ~/pasta-code
-cd ~/pasta-code
-```
-```
-git clone https://github.com/smirarab/pasta.git
-```
-```
-git clone https://github.com/smirarab/sate-tools-linux.git #for Linux
-```
-```
-python setup.py develop  --user
-```
+conda install -c bioconda pplacer
+
 
 ## UPP2
 
@@ -99,7 +86,8 @@ hier_upp=True
 early_stop=<True/False>
 ```
 Early stop is really important as it is whats actually getting us the runtime bonus \
-Uhhh figure out what the correct flags are for some of these things. You might need to specify alignmentSize \
+alignmentSize=<decomposition size>, is set to 10 or 2, 2 increasing runtime, 10 saw no increase in alignment error, using 10 \
+
 
 Therefore the actual code is... \
 ```
@@ -124,9 +112,31 @@ bitscore_adjust=True
 hier_upp=True
 early_stop=True
 
-```
-```
-python run_upp.py --molecule dna -S 10 -s Oopsall_asvs_norc.fasta -t greengenes2_tree.nwk -a greengenes2_MSA.fasta -e TRUE -x 30
-```
+[exhaustive]
+strategy = centroid
+minsubsetsize = 2
+placementminsubsetsizefacotr = 4
+placer = pplacer
+weight_placement_by_alignment = True
 
+[pplacer]
+path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/pplacer
+
+[hmmalign]
+path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmalign
+
+[hmmsearch]
+path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmsearch
+piped=False
+elim=10000
+filters=True
+
+[hmmbuild]
+path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmbuild
+
+[jsonmerger]
+path=~/project/R/nonR_libraries/UPP2/sepp/tools/merge/seppJsonMerger.jar
+
+```
+All the extra bs hmmbuild stuff is just links to where those commands can be found \
 
