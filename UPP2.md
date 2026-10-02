@@ -21,7 +21,7 @@ First try:
 ```
 conda install bioconda::pasta
 conda install -c bioconda pplacer
-
+```
 
 ## UPP2
 
