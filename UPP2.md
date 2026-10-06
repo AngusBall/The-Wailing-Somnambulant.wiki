@@ -104,7 +104,8 @@ alignmentSize=10
 molecule=dna
 cpu=30
 tempdir=./tmp/
-outdir=./output/
+outdir=./output_greengenes/
+checkpoint=./output_greengenes/test_500.chk
 
 [upp2]
 decomp_only=True
@@ -120,22 +121,22 @@ placer = pplacer
 weight_placement_by_alignment = True
 
 [pplacer]
-path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/pplacer
+path=/home/coder/project/R/nonR_libraries/miniconda3/envs/py310/bin/pplacer
 
 [hmmalign]
-path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmalign
+path=/home/coder/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmalign
 
 [hmmsearch]
-path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmsearch
+path=/home/coder/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmsearch
 piped=False
 elim=10000
 filters=True
 
 [hmmbuild]
-path=~/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmbuild
+path=/home/coder/project/R/nonR_libraries/miniconda3/envs/py310/bin/hmmbuild
 
 [jsonmerger]
-path=~/project/R/nonR_libraries/UPP2/sepp/tools/merge/seppJsonMerger.jar
+path=./tools/merge/seppJsonMerger.jar
 
 ```
 All the extra bs hmmbuild stuff is just links to where those commands can be found \
