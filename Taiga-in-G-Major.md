@@ -13,7 +13,9 @@ Goal 2: Download files off of ENA/NCBI\
 Goal 3: Process files with DADA2 to create an ASV table\
  \
 Goal 4: Assign taxonomy to ASVs\
-[[Assigning taxonomy with MaLiAmPi]] 
+\
+Originally I wanted to use phylogenetic placement to assign taxonomy, but this became too too much computing power. Some notes on my attempt on this can be found here: [[Assigning taxonomy with MaLiAmPi]] \
+I then Assigned taxonomy with MAPseq, from this I have created reference tree mapping based OTUs. I will use the reference sequences to create a phylogenetic tree [[Phylogenetic tree mapping]]
 
 Goal 5: Bootstrapping metadata!
 - We need metadata from our lat long coordinates, lets go get it in this handy R script
