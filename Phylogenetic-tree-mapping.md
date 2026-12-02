@@ -33,3 +33,15 @@ The backbone is this file and is described thusly:
 >    A SEPP compatible reference for 16S rRNA fragment insertion.
 \
 Unzip the stupid qiime2 artifact, it also contains the aligned sequences.\
+
+
+## UPP2
+
+Okay! now we're onto something. You've successfully downloaded the aligned sequences and the tree. Now you need to use UPP2 to align your sequences onto the larger alignment of sequences from the tree. We're using UPP2 to do this bc cDEPP used UPP and UPP2 is more computationally efficient or something. 
+```
+https://github.com/gillichu/sepp
+```
+NOTE: This is a fork of the main sepp package and it is out of date excluding for UPP2 (presumably) so uhhh just dont use this repo to do other things too.\
+
+[[UPP2]]
+
